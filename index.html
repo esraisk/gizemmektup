@@ -109,7 +109,7 @@
       text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }
 
-    /* Parşömen kartı + hafif arka plan resmi */
+    /* Parşömen kartı + arka plan resmi */
     .letter {
       display: none;
       position: relative;
@@ -163,73 +163,4 @@
     <article class="letter">
       <h2>Mavi Gülüm İçin</h2>
       <p>Benim bakmaya bile kıyamadığım güzelimi üzmeye nasıl kalkışıyorlar anlam veremiyorum; siz kimsiniz ve bunu nasıl yaparsınız? Benim yaşam dolu, cıvıl cıvıl mavi gülümü nasıl soldurmaya çalışırsınız? Hepsinin hakkından geleceğiz bebeğim. Lütfen kendin için güçlü durmaya çalış; ben hep yanında olacağım, fiziksel olarak olmasam bile manevi olarak hep hissettireceğim varlığımı. Hadisizlerin hadlerini bildirmeliyiz, terbiyesizler cidden. Bunların hepsi bizi olgunlaştırmak için sanırım ve seviyeleri tek tek geçip başarıya ulaşacağız, inanıyorum.</p>
-      <p>Güzel yüzlüm, ceylan bakışlım; lütfen üzülme, stres yapma o mallar için. Senin gözünden düşen tek bir damla bile haram, hak etmiyorlar.</p>
-      <p>Seni çooooook seviyorum, iyi ki tanışmışız. Seninle geçen 2 yıl bana yetmedi; yeni yıldan dileğim bu yüzden sensin. Mutlu Noeller bebeğim; Noel Baba mutluluk, huzur ve sağlık fırlatır umarım bacadan — 1.90 birini umarım sığar bacaya heheheh.</p>
-    </article>
-  </div>
-
-  <script>
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    const fxLayer = document.getElementById("fxLayer");
-
-    function playSoftChime() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const notes = [440, 554.37, 659.25, 880];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        const start = ctx.currentTime + i * 0.14;
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.11, start + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 1.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 1.25);
-      });
-    }
-
-    function spawnHearts() {
-      const hearts = ["❤️", "💙", "💖", "💗", "✨", "🤍"];
-      for (let i = 0; i < 45; i++) {
-        setTimeout(() => {
-          const el = document.createElement("div");
-          el.className = "heart";
-          el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-          el.style.left = Math.random() * 96 + "vw";
-          el.style.fontSize = (18 + Math.random() * 20) + "px";
-          el.style.animationDuration = (3.5 + Math.random() * 3.2) + "s";
-          fxLayer.appendChild(el);
-          setTimeout(() => el.remove(), 7000);
-        }, i * 120);
-      }
-    }
-
-    function openLetter() {
-      document.getElementById("stage").classList.add("open");
-      playSoftChime();
-      spawnHearts();
-      musicBtn.style.display = "block";
-      bgMusic.volume = 0.5;
-      bgMusic.play().catch(() => {
-        musicBtn.textContent = "🔇 Müziği Aç (duygusal.mp3)";
-      });
-    }
-
-    function toggleMusic() {
-      if (bgMusic.paused) {
-        bgMusic.play();
-        musicBtn.textContent = "🔊 Müziği Kapat";
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = "🔇 Müziği Aç";
-      }
-    }
-  </script>
-</body>
-</html>
+      <p>

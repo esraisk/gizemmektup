@@ -13,7 +13,7 @@
       place-items: center;
       background:
         linear-gradient(rgba(12, 10, 18, 0.72), rgba(12, 10, 18, 0.84)),
-        url("bg.jpg") center / cover no-repeat fixed;
+        url("bg.jpg") center 18% / cover no-repeat fixed;
       font-family: Georgia, "Times New Roman", serif;
       color: #2b1d0e;
       padding: 20px;
@@ -115,7 +115,7 @@
       position: relative;
       background:
         linear-gradient(180deg, rgba(250, 238, 214, 0.90) 0%, rgba(238, 213, 174, 0.92) 100%),
-        url("bg.jpg") center / cover no-repeat;
+        url("bg.jpg") center 20% / cover no-repeat;
       border: 1px solid rgba(214, 176, 122, 0.85);
       border-radius: 14px;
       padding: 30px 26px;
@@ -163,4 +163,95 @@
     <article class="letter">
       <h2>Mavi Gülüm İçin</h2>
       <p>Benim bakmaya bile kıyamadığım güzelimi üzmeye nasıl kalkışıyorlar anlam veremiyorum; siz kimsiniz ve bunu nasıl yaparsınız? Benim yaşam dolu, cıvıl cıvıl mavi gülümü nasıl soldurmaya çalışırsınız? Hepsinin hakkından geleceğiz bebeğim. Lütfen kendin için güçlü durmaya çalış; ben hep yanında olacağım, fiziksel olarak olmasam bile manevi olarak hep hissettireceğim varlığımı. Hadisizlerin hadlerini bildirmeliyiz, terbiyesizler cidden. Bunların hepsi bizi olgunlaştırmak için sanırım ve seviyeleri tek tek geçip başarıya ulaşacağız, inanıyorum.</p>
-      <p>
+      <p>Güzel yüzlüm, ceylan bakışlım; lütfen üzülme, stres yapma o mallar için. Senin gözünden düşen tek bir damla bile haram, hak etmiyorlar.</p>
+      <p>Seni çooooook seviyorum, iyi ki tanışmışız. Seninle geçen 2 yıl bana yetmedi; yeni yıldan dileğim bu yüzden sensin. Mutlu Noeller bebeğim; Noel Baba mutluluk, huzur ve sağlık fırlatır umarım bacadan — 1.90 birini umarım sığar bacaya heheheh.</p>
+    </article>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const fxLayer = document.getElementById("fxLayer");
+    const START_TIME = 30;
+    let opened = false;
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+        const notes = [440, 554.37, 659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + i * 0.14;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.11, start + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 1.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 1.25);
+        });
+      } catch (_) {}
+    }
+
+    function spawnHearts() {
+      try {
+        const hearts = ["❤️", "💙", "💖", "💗", "✨", "🤍"];
+        for (let i = 0; i < 45; i++) {
+          setTimeout(() => {
+            const el = document.createElement("div");
+            el.className = "heart";
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.left = Math.random() * 96 + "vw";
+            el.style.fontSize = (18 + Math.random() * 20) + "px";
+            el.style.animationDuration = (3.5 + Math.random() * 3.2) + "s";
+            fxLayer.appendChild(el);
+            setTimeout(() => el.remove(), 7000);
+          }, i * 120);
+        }
+      } catch (_) {}
+    }
+
+    function openLetter() {
+      document.getElementById("stage").classList.add("open");
+      musicBtn.style.display = "block";
+      if (opened) return;
+      opened = true;
+
+      playSoftChime();
+      spawnHearts();
+
+      bgMusic.volume = 0.5;
+      const startPlay = () => {
+        try {
+          bgMusic.currentTime = START_TIME;
+        } catch (_) {}
+        bgMusic.play().catch(() => {
+          musicBtn.textContent = "🔇 Müziği Aç";
+        });
+      };
+
+      if (bgMusic.readyState >= 1) {
+        startPlay();
+      } else {
+        bgMusic.addEventListener("loadedmetadata", startPlay, { once: true });
+      }
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+        musicBtn.textContent = "🔊 Müziği Kapat";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🔇 Müziği Aç";
+      }
+    }
+  </script>
+</body>
+</html>

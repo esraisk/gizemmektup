@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Özel Mektup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(12, 10, 18, 0.72), rgba(12, 10, 18, 0.84)),
+        url("bg.jpg") center / cover no-repeat fixed;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #2b1d0e;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Müzik butonu */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      background: rgba(255, 240, 225, 0.16);
+      border: 1px solid rgba(255, 220, 200, 0.4);
+      color: #fff0e5;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+
+    /* Kalp efekti */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 95, 145, 0.7));
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(0.6) rotate(-8deg); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.95; }
+      100% { transform: translateY(-108vh) scale(1.3) rotate(18deg); opacity: 0; }
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 500px;
+      perspective: 1200px;
+      position: relative;
+      z-index: 10;
+    }
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      background: #d2b080;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+    .envelope:hover { transform: translateY(-4px); }
+    .flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 155px;
+      background: #be9763;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 3;
+    }
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 112px;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e11d48, #7f1d1d);
+      color: #ffe4e6;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+    .hint {
+      text-align: center;
+      color: #fce7f3;
+      margin-top: 14px;
+      font-size: 14px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    /* Parşömen kartı + hafif arka plan resmi */
+    .letter {
+      display: none;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(250, 238, 214, 0.90) 0%, rgba(238, 213, 174, 0.92) 100%),
+        url("bg.jpg") center / cover no-repeat;
+      border: 1px solid rgba(214, 176, 122, 0.85);
+      border-radius: 14px;
+      padding: 30px 26px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.75);
+      line-height: 1.72;
+      font-size: 16px;
+      max-height: 84vh;
+      overflow-y: auto;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .letter h2 {
+      margin: 0 0 16px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      color: #6b2d3b;
+    }
+    .letter p { margin: 0 0 14px; }
+    .letter p:last-child { margin-bottom: 0; }
+
+    .open .envelope,
+    .open .hint { display: none; }
+    .open .letter { display: block; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(36px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊 Müziği Kapat</button>
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <audio id="bgMusic" src="duygusal.mp3" loop preload="auto"></audio>
+
+  <div class="stage" id="stage">
+    <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+      <div class="seal">💙</div>
+    </div>
+    <div class="hint">Mektubu açmak için kalp mührüne dokun</div>
+
+    <article class="letter">
+      <h2>Mavi Gülüm İçin</h2>
+      <p>Benim bakmaya bile kıyamadığım güzelimi üzmeye nasıl kalkışıyorlar anlam veremiyorum; siz kimsiniz ve bunu nasıl yaparsınız? Benim yaşam dolu, cıvıl cıvıl mavi gülümü nasıl soldurmaya çalışırsınız? Hepsinin hakkından geleceğiz bebeğim. Lütfen kendin için güçlü durmaya çalış; ben hep yanında olacağım, fiziksel olarak olmasam bile manevi olarak hep hissettireceğim varlığımı. Hadisizlerin hadlerini bildirmeliyiz, terbiyesizler cidden. Bunların hepsi bizi olgunlaştırmak için sanırım ve seviyeleri tek tek geçip başarıya ulaşacağız, inanıyorum.</p>
+      <p>Güzel yüzlüm, ceylan bakışlım; lütfen üzülme, stres yapma o mallar için. Senin gözünden düşen tek bir damla bile haram, hak etmiyorlar.</p>
+      <p>Seni çooooook seviyorum, iyi ki tanışmışız. Seninle geçen 2 yıl bana yetmedi; yeni yıldan dileğim bu yüzden sensin. Mutlu Noeller bebeğim; Noel Baba mutluluk, huzur ve sağlık fırlatır umarım bacadan — 1.90 birini umarım sığar bacaya heheheh.</p>
+    </article>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const fxLayer = document.getElementById("fxLayer");
+
+    function playSoftChime() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [440, 554.37, 659.25, 880];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + i * 0.14;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.11, start + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 1.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 1.25);
+      });
+    }
+
+    function spawnHearts() {
+      const hearts = ["❤️", "💙", "💖", "💗", "✨", "🤍"];
+      for (let i = 0; i < 45; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "heart";
+          el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          el.style.left = Math.random() * 96 + "vw";
+          el.style.fontSize = (18 + Math.random() * 20) + "px";
+          el.style.animationDuration = (3.5 + Math.random() * 3.2) + "s";
+          fxLayer.appendChild(el);
+          setTimeout(() => el.remove(), 7000);
+        }, i * 120);
+      }
+    }
+
+    function openLetter() {
+      document.getElementById("stage").classList.add("open");
+      playSoftChime();
+      spawnHearts();
+      musicBtn.style.display = "block";
+      bgMusic.volume = 0.5;
+      bgMusic.play().catch(() => {
+        musicBtn.textContent = "🔇 Müziği Aç (duygusal.mp3)";
+      });
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.textContent = "🔊 Müziği Kapat";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🔇 Müziği Aç";
+      }
+    }
+  </script>
+</body>
+</html>
